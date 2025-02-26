@@ -51,7 +51,7 @@ void viewAllBookings() {
 // Function to view all buses in the system
 void viewAllBuses() {
     FILE *busesFile = fopen("buses.txt", "r");
-    char busNumber[MAX_LENGTH], source[MAX_LENGTH], destination[MAX_LENGTH];
+    char busNumber[MAX_LENGTH], source[MAX_LENGTH], destination[MAX_LENGTH], departureTime[MAX_LENGTH], arrivalTime[MAX_LENGTH];
     int seatCapacity, totalSeats;
 
     if (busesFile == NULL) {
@@ -60,12 +60,12 @@ void viewAllBuses() {
     }
 
     printf("\n===== Buses Details =====\n\n");
-    printf("| %-10s | %-20s | %-20s | %-20s | %-20s |\n", "Bus Number", "Source", "Destination", "Available Seats", "Total Seats");
-    printf("|------------|----------------------|----------------------|----------------------|----------------------|\n");
+    printf("| %-10s | %-20s | %-8s | %-20s | %-8s | %-15s | %-11s |\n", "Bus Number", "Source", "Dep Time", "Destination", "Arr Time", "Available Seats", "Total Seats");
+    printf("|------------|----------------------|----------|----------------------|----------|-----------------|-------------|\n");
 
 
-    while (fscanf(busesFile, "%s %s %s %d %d", busNumber, source, destination, &totalSeats, &seatCapacity) != EOF) {
-        printf("| %-10s | %-20s | %-20s | %-20d | %-20d |\n", busNumber, source, destination, seatCapacity, totalSeats);
+    while (fscanf(busesFile, "%s %s %s %s %s %d %d", busNumber, source, destination, departureTime, arrivalTime, &totalSeats, &seatCapacity) != EOF) {
+        printf("| %-10s | %-20s | %-8s | %-20s | %-8s | %-15d | %-11d |\n", busNumber, source, departureTime, destination, arrivalTime, seatCapacity, totalSeats);
     }
 
 	printf("\n\n\n\n");

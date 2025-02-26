@@ -4,8 +4,8 @@
 CPP      = g++.exe
 CC       = gcc.exe
 WINDRES  = windres.exe
-OBJ      = main.o user.o admin.o common.o user_bus.o admin_functions.o admin_bus.o
-LINKOBJ  = main.o user.o admin.o common.o user_bus.o admin_functions.o admin_bus.o
+OBJ      = main.o user.o admin.o user_bus.o admin_functions.o admin_bus.o
+LINKOBJ  = main.o user.o admin.o user_bus.o admin_functions.o admin_bus.o
 LIBS     = -L"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib" -L"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/lib" -static-libgcc
 INCS     = -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include"
 CXXINCS  = -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include/c++"
@@ -32,9 +32,6 @@ user.o: user.c
 
 admin.o: admin.c
 	$(CC) -c admin.c -o admin.o $(CFLAGS)
-
-common.o: common.c
-	$(CC) -c common.c -o common.o $(CFLAGS)
 
 user_bus.o: user_bus.c
 	$(CC) -c user_bus.c -o user_bus.o $(CFLAGS)

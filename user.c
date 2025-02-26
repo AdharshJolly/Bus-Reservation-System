@@ -8,12 +8,20 @@ void userMenu() {
     printf("2. Login\n");
     printf("3. Back to Main Menu\n");
     printf("Enter your choice: ");
-    scanf("%d", &choice);
+    
+    if (scanf("%d", &choice) != 1) {
+    	system("cls");
+        printf("\nInvalid input! Please enter a number.\n");
+        while (getchar() != '\n');
+        userMenu();
+        return;
+    }
+	
 
     switch (choice) {
         case 1:
+            system("cls");
             userRegister();
-            break;
         case 2:
             userLogin();
             printf("\nPlease choose an option:\n");
@@ -22,16 +30,26 @@ void userMenu() {
                 printf("2. View My Bookings\n");
                 printf("3. Logout\n");
                 printf("Enter your choice: ");
-                scanf("%d", &choice);
+                if (scanf("%d", &choice) != 1) {
+			    	system("cls");
+			        printf("\nInvalid input! Please enter a number.\n");
+			        while (getchar() != '\n');
+			        continue;
+			    }
+                
                 if (choice == 3) {
                     strcpy(currentUser, "");
+                    system("cls");
                     break;
                 }
+                
                 switch (choice) {
                     case 1:
+                    	system("cls");
                         bookSeat();
                         break;
                     case 2:
+                    	system("cls");
                         viewBookings();
                         break;
                     default:
@@ -55,7 +73,9 @@ void userRegister() {
     scanf("%s", username);
 
     if (isUsernameTaken(username)) {
+    	system("cls");
         printf("Username already exists. Please try a different one.\n");
+        userRegister();
         return;
     }
 
@@ -72,16 +92,20 @@ void userRegister() {
 
     fprintf(file, "%s %s %s\n", username, password, email);
     fclose(file);
+    strcpy(currentUser, username);
     
     system("cls");
     printf("Registration successful! You can now log in.\n\n");
-    userMenu();
 }
 
 
 // Function to login the user to the system
 void userLogin() {
     char username[MAX_LENGTH], password[MAX_LENGTH], fileUser[MAX_LENGTH], filePass[MAX_LENGTH], fileEmail[MAX_LENGTH];
+    
+    if (strcmp(currentUser, ""))
+    	return;
+    
     printf("\nEnter Username: ");
     scanf("%s", username);
     printf("Enter Password: ");
@@ -108,8 +132,10 @@ void userLogin() {
         strcpy(currentUser, username);
         printf("Login successful! Welcome, %s!\n", username);
     } else {
+    	system("cls");
         printf("Invalid username or password. Please try again.\n");
-        userMenu();
+        userLogin();
+        return;
     }
 }
 

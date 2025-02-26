@@ -20,7 +20,7 @@ void bookSeat() {
     if (searchBuses(strlwr(source), strlwr(destination)) == 0) 
         return;
     
-    printf("Enter the Bus Number you want to book: ");
+    printf("\nEnter the Bus Number you want to book: ");
     scanf("%s", busNumber);
     
     if (showAvailableSeats(busNumber) == 0)
@@ -37,7 +37,7 @@ void bookSeat() {
     printf("Enter Passenger Age: ");
     scanf("%d", &age);
     
-    updateSeatCount(busNumber, seatNumber);
+    updateSeatCount(busNumber);
     char *pnr = generatePNR();
     
     FILE *file = fopen("bookings.txt", "a");
@@ -68,39 +68,47 @@ void bookSeat() {
 
 // Function to view the bookings done by the User
 void viewBookings() {
-    FILE *file = fopen("bookings.txt", "r");
-    if (file == NULL) {
-        printf("Error opening bookings file.\n");
+    FILE *bookingsFile = fopen("bookings.txt", "r");
+    char storedUsername[MAX_LENGTH], busNumber[MAX_LENGTH], seatNumber[MAX_LENGTH], pnrNumber[MAX_LENGTH], passengerName[MAX_LENGTH], age[MAX_LENGTH];
+    int bookingsFound = 0;
+
+    if (bookingsFile == NULL) {
+        printf("Error: Could not open bookings.txt file.\n");
         return;
     }
-    
-    char fileUsername[MAX_LENGTH], pnr[MAX_LENGTH];
-    int found = 0;
-    printf("\nYour Previous Bookings:\n");
-    while (fscanf(file, "%s %s", fileUsername, pnr) != EOF) {
-        if (strcmp(currentUser, fileUsername) == 0) {
-            printf("PNR: %s\n", pnr);
-            found = 1;
+
+    printf("\n===== Booking Details =====\n\n", currentUser);
+    printf("| %-20s | %-10s | %-10s | %-20s |\n", "Passenger", "Bus Number", "Seat No.", "PNR No.");
+    printf("|----------------------|------------|------------|----------------------|\n");
+
+
+    while (fscanf(bookingsFile, "%s %s %s %s %s %s", storedUsername, pnrNumber, passengerName, age, busNumber, seatNumber) != EOF) {
+        if (strcmp(storedUsername, currentUser) == 0) {
+            bookingsFound = 1;
+            printf("| %-20s | %-10s | %-10s | %-20s |\n", passengerName, busNumber, seatNumber, pnrNumber);
         }
     }
-    fclose(file);
-    
-    if (!found) {
-        printf("No bookings found for your account.\n");
+
+    if (!bookingsFound) {
+    	system("cls");
+        printf("No bookings found. \n\n");
     }
+
+    printf("\n\n\n\n");
+    fclose(bookingsFile);
 }
 
 
 
 char *generatePNR() {
     static char pnr[MAX_LENGTH];
-    sprintf(pnr, "PNR%04d", rand() % 10000);
+    sprintf(pnr, "PNR%04d", rand() * 10000);
     return pnr;
 }
 
 
 // Function to update the number of available seats in the Bus
-void updateSeatCount(const char *busNumber, int seatNumber) {
+void updateSeatCount(const char *busNumber) {
     FILE *file = fopen("buses.txt", "r");
     if (file == NULL) {
         printf("Error opening buses file.\n");
@@ -114,15 +122,15 @@ void updateSeatCount(const char *busNumber, int seatNumber) {
         return;
     }
 
-    char bNumber[MAX_LENGTH], source[MAX_LENGTH], destination[MAX_LENGTH];
+    char bNumber[MAX_LENGTH], source[MAX_LENGTH], destination[MAX_LENGTH], departureTime[MAX_LENGTH], arrivalTime[MAX_LENGTH];
     int totalSeats, availableSeats;
     int found = 0;
 
-    while (fscanf(file, "%s %s %s %d %d", bNumber, source, destination, &totalSeats, &availableSeats) != EOF) {
+    while (fscanf(file, "%s %s %s %s %s %d %d\n", bNumber, source, destination, departureTime, arrivalTime, &totalSeats, &availableSeats) != EOF) {
         if (strcmp(busNumber, bNumber) == 0) {
             found = 1;
             if (availableSeats > 0) {
-                availableSeats--; // Reduce the available seats count
+                availableSeats--;
             } else {
                 printf("No seats available on this bus.\n");
                 fclose(file);
@@ -131,7 +139,7 @@ void updateSeatCount(const char *busNumber, int seatNumber) {
                 return;
             }
         }
-        fprintf(tempFile, "%s %s %s %d %d\n", bNumber, source, destination, totalSeats, availableSeats);
+        fprintf(tempFile, "%s %s %s %s %s %d %d\n", busNumber, source, destination, departureTime, arrivalTime, totalSeats, availableSeats);
     }
 
     fclose(file);
@@ -156,23 +164,23 @@ int searchBuses(const char *source, const char *destination) {
         return 0;
     }
 
-    char busNumber[MAX_LENGTH], busSource[MAX_LENGTH], busDestination[MAX_LENGTH];
+    char busNumber[MAX_LENGTH], busSource[MAX_LENGTH], busDestination[MAX_LENGTH], departureTime[MAX_LENGTH], arrivalTime[MAX_LENGTH];
     int totalSeats, availableSeats;
     int found = 0;
 
-    printf("\nAvailable Buses from %s to %s:\n", source, destination);
-    printf("------------------------------------------------------\n");
-    printf("| Bus Number | Source | Destination | Available Seats |\n");
-    printf("------------------------------------------------------\n");
+    printf("\n===== Available Buses from %s to %s: =====\n\n", source, destination);
+    printf("----------------------------------------------------------------------------------------------------\n");
+    printf("| %-10s | %-20s | %-8s | %-20s | %-8s | %-15s |\n", "Bus Number", "Source", "Dep Time", "Destination", "Arr Time", "Available Seats");
+    printf("|------------|----------------------|----------|----------------------|----------|-----------------|\n");
 
-    while (fscanf(file, "%s %s %s %d %d", busNumber, busSource, busDestination, &totalSeats, &availableSeats) != EOF) {
+    while (fscanf(file, "%s %s %s %s %s %d %d\n", busNumber, busSource, busDestination, departureTime, arrivalTime, &totalSeats, &availableSeats) != EOF) {
         if (strcmp(source, busSource) == 0 && strcmp(destination, busDestination) == 0 && availableSeats > 0) {
-            printf("| %-10s | %-6s | %-11s | %-15d |\n", busNumber, busSource, busDestination, availableSeats);
+            printf("| %-10s | %-20s | %-8s | %-20s | %-8s | %-15d |\n", busNumber, busSource, departureTime, busDestination, arrivalTime, availableSeats);
             found = 1;
         }
     }
 
-    printf("------------------------------------------------------\n");
+    printf("----------------------------------------------------------------------------------------------------\n");
 
     if (!found) {
     	system("cls");
@@ -193,11 +201,11 @@ int showAvailableSeats(const char *busNumber) {
         return 0;
     }
 
-    char bNumber[MAX_LENGTH], source[MAX_LENGTH], destination[MAX_LENGTH];
+    char bNumber[MAX_LENGTH], busSource[MAX_LENGTH], busDestination[MAX_LENGTH], departureTime[MAX_LENGTH], arrivalTime[MAX_LENGTH];
     int totalSeats, availableSeats;
     int found = 0;
 
-    while (fscanf(file, "%s %s %s %d %d", bNumber, source, destination, &totalSeats, &availableSeats) != EOF) {
+    while (fscanf(file, "%s %s %s %s %s %d %d\n", bNumber, busSource, busDestination, departureTime, arrivalTime, &totalSeats, &availableSeats) != EOF) {
         if (strcmp(busNumber, bNumber) == 0) {
             found = 1;
             break;
@@ -253,11 +261,11 @@ int isSeatAvailable(const char *busNumber, int seatNumber) {
         return 0;
     }
 
-    char bNumber[MAX_LENGTH], source[MAX_LENGTH], destination[MAX_LENGTH];
+    char bNumber[MAX_LENGTH], busSource[MAX_LENGTH], busDestination[MAX_LENGTH], departureTime[MAX_LENGTH], arrivalTime[MAX_LENGTH];
     int totalSeats, availableSeats;
     int found = 0;
 
-    while (fscanf(file, "%s %s %s %d %d", bNumber, source, destination, &totalSeats, &availableSeats) != EOF) {
+    while (fscanf(file, "%s %s %s %s %s %d %d\n", bNumber, busSource, busDestination, departureTime, arrivalTime, &totalSeats, &availableSeats) != EOF) {
         if (strcmp(busNumber, bNumber) == 0) {
             found = 1;
             break;

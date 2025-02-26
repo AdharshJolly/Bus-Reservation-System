@@ -53,13 +53,15 @@ void adminMenu() {
         printf("5. Update Seat Availability\n");
         printf("6. Logout\n");
         printf("\nEnter your choice: ");
-        scanf("%d", &choice);
         
-        if(choice == 6) {
-        	system("cls");
-        	break;
-		}
-        
+        if (scanf("%d", &choice) != 1) {
+	    	system("cls");
+	        printf("\nInvalid input! Please enter a number.\n");
+	        while (getchar() != '\n');
+	        adminMenu();
+	        return;
+	    }
+	    
         switch (choice) {
             case 1:
                 system("cls");
@@ -81,12 +83,12 @@ void adminMenu() {
                 system("cls");
                 updateSeatAvailability();
                 break;
+            case 6:
+            	system("cls");
+        		return;
             default:
                 printf("Invalid choice! Please enter a valid option.\n");
-                break;
         }
 	}
 }
-
-
 

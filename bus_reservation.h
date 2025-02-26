@@ -24,7 +24,7 @@ int showAvailableSeats(const char *busNumber);
 int isSeatAvailable(const char *busNumber, int seatNumber);
 void viewBookings();
 char *generatePNR();
-void updateSeatCount(const char *busNumber, int seatNumber);
+void updateSeatCount(const char *busNumber);
 
 
 // Admin functions

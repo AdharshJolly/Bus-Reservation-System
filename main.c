@@ -37,26 +37,32 @@ void initializeFiles() {
 
 // Function to display main menu
 void displayMenu() {
-    int choice;
     while (1) {
+        int ch;
         printf("\n===== Bus Reservation System =====\n");
         printf("1. User Menu\n");
         printf("2. Admin Menu\n");
         printf("3. Exit\n");
         printf("Enter your choice: ");
-        scanf("%d", &choice);
 
-        switch (choice) {
+        if (scanf("%d", &ch) != 1) {
+        	system("cls");
+            printf("Invalid input! Please enter a number.\n");
+            while (getchar() != '\n');
+            continue;
+        }
+
+        switch (ch) {
             case 1:
-            	system("cls");
+                system("cls");
                 userMenu();
                 break;
             case 2:
-            	system("cls");
+                system("cls");
                 adminLogin();
                 break;
             case 3:
-            	system("cls");
+                system("cls");
                 printf("\nThank you for using the Bus Reservation System!\n");
                 exit(0);
             default:
@@ -64,6 +70,7 @@ void displayMenu() {
         }
     }
 }
+
 
 
 // Function to display a random greeting
